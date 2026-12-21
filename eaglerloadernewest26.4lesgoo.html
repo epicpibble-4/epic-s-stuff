@@ -9,6 +9,58 @@
     <link id="custom-favicon" rel="icon" type="image/png" href="https://cdn.jsdelivr.net/gh/epicpibble-4/epic-s-stuff/image_assets/clevee.png" />
 </head>
 <body>
+<style>
+ /* Wrapper handles the horizontal sway and vertical fall */
+  .falling-wrapper {
+    position: absolute;
+    top: -100px; /* Starts just above the screen */
+    left: 50%;
+    animation: 
+      fall 5s linear infinite,
+      sway 1s ease-in-out infinite alternate;
+  }
+
+  /* The image itself handles the continuous spinning */
+  .spinning-image2 {
+    width: 80px;
+    height: 80px;
+    display: block;
+    animation: spin 4s linear infinite;
+  }
+
+  /* 1. Slowly goes down and loops back to the top */
+  @keyframes fall {
+    0% {
+      top: -100px;
+    }
+    100% {
+      top: 100vh; /* Moves all the way to the bottom of the viewport */
+    }
+  }
+
+  /* 2. Moves left to right smoothly */
+  @keyframes sway {
+    0% {
+      transform: translateX(-150px);
+    }
+    100% {
+      transform: translateX(150px);
+    }
+  }
+
+  /* 3. Spins continuously */
+  @keyframes spin {
+    0% {
+      transform: rotate(0deg);
+    }
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+</style>
+<div class="falling-wrapper">
+    <img src="https://cdn.jsdelivr.net/gh/epicpibble-4/epic-s-stuff/image_assets/eagercraft.jpg" alt="Falling Image" class="spinning-image2">
+  </div>
 
     <div class="loading">
         <style>
@@ -16,7 +68,7 @@
             @keyframes spin{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}
             .spin-img{animation:spin 3s linear infinite}
         </style>
-        <h1 style="font-family: 'Arial', monospace; color: blue;"> Loading pibbleclientv2.2...</h1> 
+        <h1 style="font-family: 'Arial', monospace; color: blue;"> Loading PibbleClientv3.0...</h1> 
         <img src="https://cdn.jsdelivr.net/gh/epicpibble-4/epic-s-stuff/image_assets/pibble.png" alt="pibbe" width="50" class="spin-img"> 
         <h3 style="font-family: 'Comic Sans MS', Comic Sans; color: white;">will take about 10 secs</h3>
         <p style=" color: #b0b0b0">made by epicpibble-4 on gh *also subscribe to channel</p>
